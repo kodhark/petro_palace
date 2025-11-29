@@ -1,0 +1,214 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+  {{ lang == 'fr' and 'Accueil - Petro Palace' or 'Home - Petro Palace' }}
+{% endblock %}
+
+{% block content %}
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-overlay">
+    <div class="hero-inner">
+      <div class="hero-logo-image">
+          <img src="{{ url_for('static', filename='images/pp.logo.png') }}" alt="Petro Palace Logo">
+      </div>
+
+     <h1>
+  {% if lang == 'fr' %}
+    Bienvenue au Petro Palace
+  {% else %}
+    Welcome to Petro Palace
+  {% endif %}
+</h1>
+
+<p>
+  {% if lang == 'fr' %}
+    Votre maison d’hôtes chaleureuse et une expérience culinaire délicieuse
+  {% else %}
+    Your cozy guesthouse and delightful dining experience
+  {% endif %}
+</p>
+
+<div class="hero-buttons">
+  <a href="{{ url_for('rooms_page', lang=lang) }}" class="btn">
+    {% if lang == 'fr' %} Découvrir les chambres {% else %} Explore Rooms {% endif %}
+  </a>
+
+  <a href="https://wa.me/2290153505650?text={% if lang == 'fr' %}Bonjour%2C%20je%20voudrais%20réserver%20une%20chambre%20au%20Petro%20Palace.{% else %}Hi%2C%20I%27d%20like%20to%20book%20a%20room%20at%20Petro%20Palace.{% endif %}"
+     class="btn" target="_blank">
+    {% if lang == 'fr' %} Réserver maintenant {% else %} Book Now {% endif %}
+  </a>
+
+  <a href="https://wa.me/22990373535?text={% if lang == 'fr' %}Bonjour%2C%20je%20voudrais%20commander%20un%20repas%20au%20restaurant%20Petro%20Palace.{% else %}Hi%2C%20I%27d%20like%20to%20order%20food%20from%20Petro%20Palace%20Restaurant.{% endif %}"
+     class="btn" target="_blank">
+    {% if lang == 'fr' %} Commander {% else %} Order Food {% endif %}
+  </a>
+</div>
+</div>
+</div>
+</section>
+
+<!--about us space -->
+<section id="about" class="about-us">
+  <h2>{{ lang == 'fr' and 'À propos de Petro Palace' or 'About Petro Palace' }}</h2>
+   <p>
+    {{ lang == 'fr'
+      and "Au Petro Palace, chaque détail est pensé pour rendre votre séjour inoubliable. Vous profitez de chambres bien entretenues avec tout le confort moderne, du Wi‑Fi gratuit pour rester connecté, ainsi que des loisirs comme un billard et des jeux PlayStation 3 pour vos soirées détendues. Notre cuisine propose de savoureux plats locaux et internationaux, préparés avec soin pour satisfaire toutes les envies."
+      or "At Petro Palace, every detail is designed to make your stay memorable. Guests enjoy well‑kept rooms with modern comfort, free Wi‑Fi to stay connected, and leisure options like a snooker board and PlayStation 3 games for relaxed evenings. Our kitchen serves delicious local and international dishes, prepared with care to satisfy every taste."
+    }}
+  </p>
+ <ul class="about-highlights">
+    <li>{{ lang == 'fr' and 'Chambres propres et bien entretenues' or 'Clean, well‑kept rooms' }}</li>
+    <li>{{ lang == 'fr' and 'Wi‑Fi gratuit pour rester connecté' or 'Free Wi‑Fi' }}</li>
+    <li>{{ lang == 'fr' and 'Billard et jeux PlayStation 3' or 'Snooker board and PlayStation 3 games' }}</li>
+    <li>{{ lang == 'fr' and 'Plats locaux et internationaux savoureux' or 'Delicious local and international dishes' }}</li>
+  </ul>
+
+</section>
+
+<section class="what-we-offer">
+  <h2>{{ lang == 'fr' and 'Ce que nous offrons' or 'What We Offer' }}</h2>
+<p>
+    {{ lang == 'fr'
+      and "Découvrez tout ce qui rend Petro Palace spécial : des services pratiques, des loisirs conviviaux et une hospitalité chaleureuse."
+      or "Discover everything that makes Petro Palace special — practical services, friendly leisure, and warm hospitality."
+    }}
+  </p>
+  <ul class="offer-list">
+    <li>{{ lang == 'fr' and 'Wi‑Fi gratuit pour rester connecté' or 'Free Wi‑Fi' }}</li>
+    <li>{{ lang == 'fr' and 'Chambres bien entretenues et confortables' or 'Well‑kept, comfortable rooms' }}</li>
+    <li>{{ lang == 'fr' and 'Billard pour vos moments de détente' or 'Snooker board for leisure moments' }}</li>
+    <li>{{ lang == 'fr' and 'Jeux PlayStation 3 disponibles' or 'PlayStation 3 games' }}</li>
+    <li>{{ lang == 'fr' and 'Plats locaux et internationaux savoureux' or 'Delicious local & international dishes' }}</li>
+    <li>{{ lang == 'fr' and 'Organisation d’événements : anniversaires et petites fêtes' or 'Event hosting: birthdays & small gatherings' }}</li>
+    <li>{{ lang == 'fr' and 'Diffusion des matchs de football pour les passionnés' or 'Showing football matches for fans' }}</li>
+    <li>{{ lang == 'fr' and 'Hospitalité conviviale et réservation facile' or 'Friendly hospitality & easy booking' }}</li>
+  </ul>
+
+</section>
+
+<!-- AMBIANCE GALLERY -->
+<!--<section class="ambiance-gallery">
+  <h2>{{ lang == 'fr' and 'Découvrez l’ambiance' or 'Experience the Ambiance' }}</h2>
+</section>
+
+  <div class="gallery-grid">
+    <img src="{{ url_for('static', filename='images/pp1.jpg') }}" alt="Ambiance 1">
+    <img src="{{ url_for('static', filename='images/pp2.jpg') }}" alt="Ambiance 2">
+    <img src="{{ url_for('static',  filename='images/pp3.jpg') }}" alt="Ambiance 3">
+    <img src="{{ url_for('static', filename='images/pp4.jpg') }}" alt="Ambiance 4">
+    <img src="{{ url_for('static', filename='images/pp5.jpg') }}" alt="Ambiance 5">
+    <img src="{{ url_for('static', filename='images/pp6.jpg') }}" alt="Ambiance 6">
+    <img src="{{ url_for('static', filename='images/pp7.jpg') }}" alt="Ambiance 7">
+    <img src="{{ url_for('static', filename='images/pp8.jpg') }}" alt="Ambiance 8">
+  </div>
+</section> -->
+
+<section class="guest-experience">
+  <h2>{{ lang == 'fr' and 'Expérience des invités' or 'Guest Experience Highlights' }}</h2>
+  <div class="testimonials">
+    <div class="testimonial-strip">
+  <blockquote>
+    {{ lang == 'fr'
+      and "“Un accueil chaleureux et un service exceptionnel.” – Daniel, Nigéria"
+      or "“Warm welcome and exceptional service.” – Daniel, Nigeria"
+    }}
+  </blockquote>
+  <blockquote>
+    {{ lang == 'fr'
+      and "“La cuisine était délicieuse, nous avons adoré chaque plat.” – Rita, Nigéria"
+      or "“The food was delicious, we loved every dish.” – Rita, Nigeria"
+    }}
+  </blockquote>
+  <blockquote>
+    {{ lang == 'fr'
+      and "“Un endroit parfait pour se détendre après une longue journée.” – Tunde, Nigéria"
+      or "“A perfect place to relax after a long day.” – Tunde, Nigeria"
+    }}
+  </blockquote>
+  <blockquote>
+    {{ lang == 'fr'
+      and "“Le personnel est toujours souriant et serviable.” – Samuel, Ghana"
+      or "“The staff are always smiling and helpful.” – Samuel, Ghana"
+    }}
+  </blockquote>
+  <blockquote>
+    {{ lang == 'fr'
+      and "“Ambiance conviviale et authentique, nous reviendrons.” – Marcel, Bénin"
+      or "“Friendly and authentic ambiance, we’ll be back.” – Marcel, Benin"
+    }}
+  </blockquote>
+  <blockquote>
+    {{ lang == 'fr'
+      and "“Un séjour inoubliable, merci pour votre hospitalité.” – Awa, Bénin"
+      or "“An unforgettable stay, thank you for your hospitality.” – Awa, Benin"
+    }}
+  </blockquote>
+  <blockquote>
+    {{ lang == 'fr'
+      and "“La localisation est idéale et le service impeccable.” – Didier, Bénin"
+      or "“The location is ideal and the service impeccable.” – Didier, Benin"
+    }}
+  </blockquote>
+   <blockquote>{{ lang == 'fr' and "“Un accueil chaleureux et un service exceptionnel.” – Chinedu, Nigéria" or "“Warm welcome and exceptional service.” – Chinedu, Nigeria" }}</blockquote>
+      <blockquote>{{ lang == 'fr' and "“La cuisine était délicieuse, nous avons adoré chaque plat.” – Ada, Nigéria" or "“The food was delicious, we loved every dish.” – Ada, Nigeria" }}</blockquote>
+      <blockquote>{{ lang == 'fr' and "“Un endroit parfait pour se détendre après une longue journée.” – Tunde, Nigéria" or "“A perfect place to relax after a long day.” – Tunde, Nigeria" }}</blockquote>
+      <blockquote>{{ lang == 'fr' and "“Le personnel est toujours souriant et serviable.” – Ngozi, Nigéria" or "“The staff are always smiling and helpful.” – Ngozi, Nigeria" }}</blockquote>
+      <blockquote>{{ lang == 'fr' and "“Ambiance conviviale et authentique, nous reviendrons.” – Marcel, Bénin" or "“Friendly and authentic ambiance, we’ll be back.” – Marcel, Benin" }}</blockquote>
+      <blockquote>{{ lang == 'fr' and "“Un séjour inoubliable, merci pour votre hospitalité.” – Awa, Bénin" or "“An unforgettable stay, thank you for your hospitality.” – Awa, Benin" }}</blockquote>
+      <blockquote>{{ lang == 'fr' and "“La localisation est idéale et le service impeccable.” – Didier, Bénin" or "“The location is ideal and the service impeccable.” – Didier, Benin" }}</blockquote>
+
+    </div>
+</div>
+</section>
+
+<!-- OPTIONAL: small video-tour preview (below gallery) -->
+<!--<section class="intro-video">
+  <h2>{{ lang == 'fr' and 'Faites une visite rapide' or 'Take a Quick Tour' }}</h2>
+  <video controls width="100%" style="max-width:900px; border-radius:10px;">
+    <source src="{{ url_for('static', filename='videos/pp_video.mp4') }}" type="video/mp4">
+    {{ lang == 'fr' and 'Votre navigateur ne supporte pas la vidéo' or 'Your browser does not support the video tag' }}
+  </video>
+</section> -->
+
+<section id="contact" class="contact">
+  <h2>{{ lang == 'fr' and 'Contactez‑nous' or 'Contact Us' }}</h2>
+
+  <p>
+    {{ lang == 'fr'
+      and "Nous sommes là pour vous aider à réserver votre séjour ou répondre à vos questions."
+      or "We’re here to help you book your stay or answer any questions."
+    }}
+  </p>
+
+  <ul class="contact-details">
+    <li>
+      {{ lang == 'fr'
+        and 'Adresse : Rue pavé mairie de Sèmè‑Podji, Carrefour Baba Hougbodji, près du restaurant Petro Palace'
+        or 'Address: Rue pavé mairie de Sèmè‑Podji, Carrefour Baba Hougbodji, near Petro Palace restaurant'
+      }}
+    </li>
+    <li>{{ lang == 'fr' and 'Téléphone : (229) 0190373535, (229) 0164627575' or 'Phone: (229) 0190373535, (229) 0164627575' }}</li>
+    <li>
+      {{ lang == 'fr'
+        and ' Réservez facilement via WhatsApp'
+        or 'Book easily via WhatsApp'
+      }}
+      <a href="https://wa.me/229190373535" target="_blank">Chat Now</a>
+    </li>
+  </ul>
+
+  <!-- Google Maps Embed -->
+  <div class="map">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.0716466090744!2d2.6028276!3d6.3847546999999985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103ca940e39179ef%3A0xa3bf2162dc5655a0!2sRESTAURANT%20PETRO%20PALACE!5e0!3m2!1sen!2sus!4v1764098075175!5m2!1sen!2sus"
+      width="100%"
+      height="350"
+      style="border:0;"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+{% endblock %}

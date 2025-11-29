@@ -1,0 +1,122 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+  {{ lang == 'fr' and 'Menu - Petro Palace' or 'Menu - Petro Palace' }}
+{% endblock %}
+
+{% block body_class %}menu-page{% endblock %}
+
+{% block content %}
+  <h2>{{ lang == 'fr' and 'Menu du Petro Palace' or 'Petro Palace Menu' }}</h2>
+<div class="menu-section">
+
+  <h3>{{ lang == 'fr' and 'Plats principaux' or 'Main Dishes' }}</h3>
+  <ul>
+    <li>{{ lang == 'fr' and 'Nouilles avec œuf/saucisse/bœuf/poulet/dinde – 1000F / 1500F / 2000F' or 'Noodles with egg/sausage/beef/chicken/turkey – 1000F / 1500F / 2000F' }}</li>
+    <li>{{ lang == 'fr' and 'Spaghetti avec œuf/saucisse/bœuf/poulet/dinde – 1000F / 1500F / 2000F / 2500F' or 'Spaghetti with egg/sausage/beef/chicken/turkey – 1000F / 1500F / 2000F / 2500F' }}</li>
+    <li>{{ lang == 'fr' and 'Couscous avec œuf/poisson/poulet/dinde – 1000F / 1500F / 2000F' or 'Couscous with egg/fish/chicken/turkey – 1000F / 1500F / 2000F' }}</li>
+    <li>{{ lang == 'fr' and 'Riz avec frites ou plantain avec bœuf/poisson/poulet/dinde – 1500F / 2000F / 2000F / 2500F' or 'Rice with fries or plantain with beef/fish/chicken/turkey – 1500F / 2000F / 2000F / 2500F' }}</li>
+    <li>{{ lang == 'fr' and 'Riz/Spaghetti/Couscous avec bœuf – 1000F' or 'Rice/Spaghetti/Couscous with beef – 1000F' }}</li>
+    <li>{{ lang == 'fr' and 'Riz/Spaghetti/Couscous avec poisson – 1500F' or 'Rice/Spaghetti/Couscous with fish – 1500F' }}</li>
+    <li>{{ lang == 'fr' and 'Riz/Spaghetti/Couscous avec poulet – 2000F' or 'Rice/Spaghetti/Couscous with chicken – 2000F' }}</li>
+    <li>{{ lang == 'fr' and 'Riz/Spaghetti/Couscous avec dinde – 2500F' or 'Rice/Spaghetti/Couscous with turkey – 2500F' }}</li>
+    <li>{{ lang == 'fr' and 'Attiéké avec frites ou plantain avec poisson/poulet/dinde – 1500F / 2000F' or 'Atchieke with fries or plantain with fish/chicken/turkey – 1500F / 2000F' }}</li>
+  </ul>
+</div>
+<div class="menu-section">
+
+  <h3>{{ lang == 'fr' and 'Dîner' or 'Dinner' }}</h3>
+  <ul>
+   <li>{{ lang == 'fr' and 'Eba/Semo/Pando/Tellibo avec Egusi – 1000F / 1500F / 2000F' or 'Eba/Semo/Pando/Telibo with Egusi – 1000F / 1500F / 2000F' }}</li>
+   <li>{{ lang == 'fr' and 'Eba/Semo/Pando/Tellibo avec Ogbono – 1000F / 1500F / 2000F' or 'Eba/Semo/Pando/Telibo with Ogbono – 1000F / 1500F / 2000F' }}</li>
+   <li>{{ lang == 'fr' and 'Eba/Semo/Pando/Tellibo avec légumes – 1500F / 2000F / 2500F' or 'Eba/Semo/Pando/Telibo with Vegetables – 1500F / 2000F / 2500F' }}</li>
+   <li>{{ lang == 'fr' and 'Eba/Semo/Pando/Akassa avec sauce tomate ou Moyo – 1500F / 2000F / 2500F' or 'Eba/Semo/Pando/Akassa with Tomato Sauce or Moyo – 1500F / 2000F / 2500F' }}</li>
+  </ul>
+</div>
+
+<div class="menu-section">
+
+  <h3>{{ lang == 'fr' and 'Accompagnements' or 'Sides' }}</h3>
+  <ul>
+   <li>{{ lang == 'fr' and 'Soupe au poivre assortie/poisson/poulet/dinde – 1000F' or 'Pepper soup assorted/fish/chicken/turkey – 1000F' }}</li>
+   <li>{{ lang == 'fr' and 'Soupe au poivre avec poisson – 1500F' or 'Pepper soup with fish – 1500F' }}</li>
+   <li>{{ lang == 'fr' and 'Soupe au poivre avec poulet – 1500F' or 'Pepper soup with chicken – 1500F' }}</li>
+   <li>{{ lang == 'fr' and 'Soupe au poivre avec dinde – 2000F' or 'Pepper soup with turkey – 2000F' }}</li>
+  </ul>
+</div>
+
+<div class="menu-section">
+
+  <h3>{{ lang == 'fr' and 'Extras / Portions' or 'Extras / Portions' }}</h3>
+  <ul>
+   <li>{{ lang == 'fr' and 'Bœuf – 500F / 1000F' or 'Beef – 500F / 1000F' }}</li>
+   <li>{{ lang == 'fr' and 'Poisson – 1000F / 1500F / 2000F' or 'Fish – 1000F / 1500F / 2000F' }}</li>
+   <li>{{ lang == 'fr' and 'Poulet – 1000F / 1500F' or 'Chicken – 1000F / 1500F' }}</li>
+   <li>{{ lang == 'fr' and 'Dinde – 1000F / 1500F' or 'Turkey – 1000F / 1500F' }}</li>
+   <li>{{ lang == 'fr' and 'Riz – 500F / 1000F' or 'Rice – 500F / 1000F' }}</li>
+   <li>{{ lang == 'fr' and 'Akassa – 100F' or 'Akassa – 100F' }}</li>
+   <li>{{ lang == 'fr' and 'Tellibo – 1000F' or 'Telibo – 1000F' }}</li>
+   <li>{{ lang == 'fr' and 'Pando – 1000F' or 'Pando – 1000F' }}</li>
+   <li>{{ lang == 'fr' and 'Semo – 1000F' or 'Semo – 1000F' }}</li>
+   <li>{{ lang == 'fr' and 'Eba – 500F' or 'Eba – 500F' }}</li>
+   <li>{{ lang == 'fr' and 'Igname – 500F / 1000F' or 'Yam – 500F / 1000F' }}</li>
+  </ul>
+</div>
+
+<a href="/">
+  {{ lang == 'fr' and '← Retour à l’accueil' or '← Back to Home' }}
+</a>
+
+<div class="menu-scroll-wrapper">
+  <div class="scroll-indicator"></div>
+  <div class="menu-gallery">
+
+    <div class="menu-item">
+      <img src="{{ url_for('static', filename='images/menu/amala.jpg') }}" alt="Amala">
+      <p class="dish-name">
+        {{ lang == 'fr' and 'Dje wor & Poulet' or 'Dje wor & Chicken' }}
+      </p>
+    </div>
+
+    <div class="menu-item">
+      <img src="{{ url_for('static', filename='images/menu/fries_plaintain.jpg') }}" alt="Fries & Plantain">
+      <p class="dish-name">
+        {{ lang == 'fr' and 'Frites & Plantain' or 'Fries & Plantain' }}
+      </p>
+    </div>
+
+    <div class="menu-item">
+      <img src="{{ url_for('static', filename='images/menu/jollof_salad.jpg') }}" alt="Jollof with Salad">
+      <p class="dish-name">
+        {{ lang == 'fr' and 'Riz Jollof & Poulet avec salade' or 'Jollof Rice & Chicken with Salad' }}
+      </p>
+    </div>
+
+    <div class="menu-item">
+      <img src="{{ url_for('static', filename='images/menu/jollof_rice.jpg') }}"
+           alt="{{ lang == 'fr' and 'Riz Jollof' or 'Jollof Rice' }}">
+      <p class="dish-name">
+        {{ lang == 'fr' and 'Riz Jollof avec dinde' or 'Jollof Rice with Turkey' }}
+      </p>
+    </div>
+
+    <div class="menu-item">
+      <img src="{{ url_for('static', filename='images/menu/semo_egusi.jpg') }}"
+           alt="{{ lang == 'fr' and 'Semo avec Egusi' or 'Semo with Egusi' }}">
+      <p class="dish-name">
+        {{ lang == 'fr' and 'Semo avec Egusi' or 'Semo with Egusi' }}
+      </p>
+    </div>
+
+    <div class="menu-item">
+      <img src="{{ url_for('static', filename='images/menu/jollof_spagg.jpg') }}"
+           alt="{{ lang == 'fr' and 'Spaghetti Jollof' or 'Jollof Spaghetti' }}">
+      <p class="dish-name">
+        {{ lang == 'fr' and 'Spaghetti Jollof avec poulet' or 'Jollof Spaghetti with Chicken' }}
+      </p>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <title>{% block title %}Petro Palace{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body  class="{% block body_class %}{% endblock %}">
+
+  <!--<div class="hamburger">☰</div>
+
+  <!--<a href="https://wa.me/22990373535?text={{ lang == 'fr'
+    and 'Bonjour%2C%20je%20voudrais%20commander%20un%20repas%20au%20restaurant%20Petro%20Palace.'
+    or 'Hi%2C%20I%27d%20like%20to%20order%20food%20from%20Petro%20Palace%20Restaurant.' }}"
+    class="whatsapp-btn" target="_blank">
+    🍽️ {{ lang == 'fr' and 'Commander' or 'Order Food' }}
+  </a> -->
+
+  <script>
+  function openNav() {
+    document.getElementById("mySidenav").style.width = "250px";
+  }
+
+  function closeNav() {
+    document.getElementById("mySidenav").style.width = "0";
+  }
+
+  // Close menu when any link is clicked
+  document.querySelectorAll("#mySidenav a").forEach(link => {
+    link.addEventListener("click", () => {
+      closeNav();
+    });
+  });
+
+  // Close menu when user scrolls
+  window.addEventListener("scroll", () => {
+    closeNav();
+  });
+
+  // Language toggle button
+  document.addEventListener("DOMContentLoaded", function() {
+    const langBtn = document.getElementById("lang-toggle");
+    if (langBtn) {
+      langBtn.addEventListener("click", function(e) {
+        e.preventDefault();
+        const currentLang = "{{ lang }}"; // Flask passes 'en' or 'fr'
+        const nextLang = currentLang === "en" ? "fr" : "en";
+
+        // Redirect to same page but with ?lang=nextLang
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", nextLang);
+        window.location.href = url.toString();
+      });
+    }
+  });
+</script>
+
+<body>
+  <!-- Centered Navbar -->
+<header class="navbar">
+  <nav>
+    <div class="brand">
+      <a href="{{ url_for('home', lang=lang) }}">
+        <img src="{{ url_for('static', filename='images/pp.logo.png') }}" alt="Petro Palace Logo" class="site-logo">
+        <span class="brand-name">Petro Palace</span>
+      </a>
+    </div>
+
+    <!-- Hamburger button -->
+<span class="hamburger" onclick="openNav()">☰</span>
+
+<!-- Side navigation -->
+<div id="mySidenav" class="sidenav">
+  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
+
+  {% if lang == 'fr' %}
+    <a href="{{ url_for('home', lang='fr') }}">Accueil</a>
+    <a href="{{ url_for('rooms_page', lang='fr') }}">Chambres</a>
+    <a href="{{ url_for('menu_page', lang='fr') }}">Menu</a>
+    <a href="https://wa.me/22990373535?text=Bonjour%2C%20je%20voudrais%20commander%20un%20repas%20au%20restaurant%20Petro%20Palace." target="_blank">Commander</a>
+  {% else %}
+    <a href="{{ url_for('home', lang='en') }}">Home</a>
+    <a href="{{ url_for('rooms_page', lang='en') }}">Rooms</a>
+    <a href="{{ url_for('menu_page', lang='en') }}">Menu</a>
+    <a href="https://wa.me/22990373535?text=Hi%2C%20I%27d%20like%20to%20order%20food%20from%20Petro%20Palace%20Restaurant." target="_blank">Order Food</a>
+  {% endif %}
+
+  <a href="{{ url_for(request.endpoint, lang='fr' if lang == 'en' else 'en') }}" class="btn">
+  Change to  {{ 'Français' if lang == 'en' else 'English' }}
+</a>
+  <a href="#about">About Us</a>
+  <a href="#contact">Contact Us</a>
+</div>
+
+  </nav>
+</header>
+
+
+  <!-- Floating action buttons (bottom right) -->
+  <div class="fab-group" aria-hidden="false">
+  <a class="fab fab-book"
+     href="https://wa.me/22990373535?text={{ lang == 'fr'
+       and 'Bonjour%2C%20je%20voudrais%20réserver%20une%20chambre%20au%20Petro%20Palace.'
+       or 'Hi%2C%20I%27d%20like%20to%20book%20a%20room%20at%20Petro%20Palace.' }}"
+     target="_blank"
+     title="{{ lang == 'fr' and 'Réserver maintenant' or 'Book Now' }}">
+     {{ lang == 'fr' and 'Réserver' or 'Book' }}
+  </a>
+
+  <a class="fab fab-order"
+     href="https://wa.me/22990373535?text={{ lang == 'fr'
+       and 'Bonjour%2C%20je%20voudrais%20commander%20un%20repas%20au%20restaurant%20Petro%20Palace.'
+       or 'Hi%2C%20I%27d%20like%20to%20order%20food%20from%20Petro%20Palace%20Restaurant.' }}"
+     target="_blank"
+     title="{{ lang == 'fr' and 'Commander' or 'Order Food' }}">
+     {{ lang == 'fr' and 'Commander' or 'Order' }}
+  </a>
+</div>
+
+{% block content %}{% endblock %}
+
+<footer>
+  <hr>
+  <p>
+    {{ lang == 'fr'
+      and '© 2025 Petro Palace, Tous droits réservés.'
+      or '© 2025 Petro Palace, All rights reserved.' }}
+  </p>
+   <div class="social-links">
+    <a href="https://www.tiktok.com/@petropalace_restaurant?_r=1&_t=ZS-91mYukfp57J" target="_blank"><i class="fab fa-tiktok"></i></a>
+    <a href="https://www.instagram.com/petro_palace_restaurant?igsh=OGF5cWVjNmJucDRu" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://wa.me/22990373535" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  </div>
+ <div class="opening-hours">
+  <i class="fas fa-clock"></i>
+  {% if lang == 'fr' %}
+  <p> Lun - Dim&nbsp;: 13h00 - 01h00</p>
+  {% else %}
+  <p> Mon - Sun&nbsp;: 13h00 - 01h00</p>
+  {% endif %}
+ </div>
+</footer>
+</body>
+</html>
+
+
+

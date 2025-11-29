@@ -1,0 +1,46 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+  {{ lang == 'fr' and 'Chambres d’hôtes - Petro Palace' or 'Guesthouse Rooms - Petro Palace' }}
+{% endblock %}
+
+{% block content %}
+  <h2>
+    {{ lang == 'fr' and 'Nos chambres d’hôtes' or 'Our Guesthouse Rooms' }}
+  </h2>
+
+  <div class="menu-gallery">
+    {% for room in rooms %}
+    <div class="menu-item fade-in">
+      <img src="{{ url_for('static', filename=room.image) }}"
+           alt="{{ lang == 'fr' and room.name_fr or room.name_en }}"
+           loading="lazy">
+
+      <div class="dish-name">
+        {{ lang == 'fr' and room.name_fr or room.name_en }}
+      </div>
+
+      <p>
+        <strong>{{ lang == 'fr' and 'Capacité :' or 'Capacity:' }}</strong>
+        {{ lang == 'fr' and room.capacity_fr or room.capacity_en }}
+      </p>
+
+      <p><strong>{{ lang == 'fr' and 'Tarifs :' or 'Rates:' }}</strong></p>
+      <ul>
+        <li>{{ lang == 'fr' and 'Par nuit :' or 'Nightly:' }} {{ room.rates.nightly }}</li>
+        <li>{{ lang == 'fr' and 'Par semaine :' or 'Weekly:' }} {{ room.rates.weekly }}</li>
+        <li>{{ lang == 'fr' and 'Par mois :' or 'Monthly:' }} {{ room.rates.monthly }}</li>
+      </ul>
+
+      <p>{{ lang == 'fr' and room.description_fr or room.description_en }}</p>
+
+      <a href="https://wa.me/22990373535?text={{ lang == 'fr'
+           and 'Bonjour, je voudrais réserver la chambre ' ~ room.name_fr ~ ' au Petro Palace.'
+           or 'Hi, I\'d like to book the ' ~ room.name_en ~ ' room at Petro Palace.' }}"
+         class="btn" target="_blank">
+         {{ lang == 'fr' and 'Réserver maintenant' or 'Book Now' }}
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+{% endblock %}
